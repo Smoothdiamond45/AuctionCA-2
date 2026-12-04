@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="750.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+   <top>
+      <VBox prefHeight="85.0" prefWidth="85.0" spacing="5.0" style="-fx-background-color: #4C6B8A;" BorderPane.alignment="CENTER">
+         <padding>
+            <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+         </padding>
+         <children>
+            <Label text="Edit Auction Lot" textFill="WHITE">
+               <font>
+                  <Font name="System Bold" size="26.0" />
+               </font>
+            </Label>
+            <Label text="Update the details of the selcected auction lot" textFill="WHITE">
+               <font>
+                  <Font size="14.0" />
+               </font>
+            </Label>
+         </children>
+      </VBox>
+   </top>
+   <center>
+      <VBox prefHeight="200.0" prefWidth="100.0" spacing="15.0" BorderPane.alignment="CENTER">
+         <opaqueInsets>
+            <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+         </opaqueInsets>
+         <children>
+            <GridPane hgap="20.0" maxHeight="-Infinity" vgap="12.0" VBox.vgrow="NEVER">
+              <columnConstraints>
+                <ColumnConstraints hgrow="NEVER" maxWidth="150.0" minWidth="10.0" prefWidth="150.0" />
+                <ColumnConstraints hgrow="NEVER" minWidth="450.0" prefWidth="450.0" />
+              </columnConstraints>
+              <rowConstraints>
+                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+              </rowConstraints>
+               <children>
+                  <Label text="Lot:" />
+                  <Label text="Title/name:" GridPane.rowIndex="1" />
+                  <Label text="Description:" GridPane.rowIndex="2" />
+                  <Label text="Type:" GridPane.rowIndex="3" />
+                  <Label text="Estimated Year:" GridPane.rowIndex="4" />
+                  <Label text="Guide Price" GridPane.rowIndex="5" />
+                  <Label fx:id="editLotLabel" text="Label" GridPane.columnIndex="1" />
+                  <Label text="Image URL:" GridPane.rowIndex="6" />
+                  <TextField fx:id="editTitle" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                  <TextArea fx:id="editDescription" prefHeight="80.0" prefWidth="200.0" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                  <ComboBox fx:id="editType" maxWidth="1.7976931348623157E308" prefWidth="150.0" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                  <TextField fx:id="editYear" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                  <TextField fx:id="editPrice" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+                  <TextField fx:id="editUrl" GridPane.columnIndex="1" GridPane.rowIndex="6" />
+               </children>
+            </GridPane>
+            <HBox alignment="CENTER_LEFT" prefWidth="200.0" spacing="10.0" VBox.vgrow="NEVER">
+               <children>
+                  <Button fx:id="saveEditButton" mnemonicParsing="false" prefWidth="150.0" style="-fx-background-color: #6283A3;" text="Save Changes" textFill="WHITE" />
+                  <Button fx:id="cancleEditButton" mnemonicParsing="false" prefWidth="100.0" text="Cancle" />
+               </children>
+            </HBox>
+            <Label fx:id="editLotMessageLabel" />
+         </children>
+      </VBox>
+   </center>
+</BorderPane>
