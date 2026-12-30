@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="450.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+   <top>
+      <VBox maxHeight="85.0" prefHeight="85.0" prefWidth="100.0" spacing="5.0" style="-fx-background-color: #4C6B8A;" BorderPane.alignment="CENTER">
+         <padding>
+            <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+         </padding>
+         <children>
+            <Label style="-fx-background-color: #4C6B8;" text="Add New Bid" textFill="WHITE">
+               <font>
+                  <Font name="System Bold" size="25.0" />
+               </font>
+            </Label>
+            <Label text="Place a bid on the selected auction lot" textFill="WHITE">
+               <font>
+                  <Font size="14.0" />
+               </font>
+            </Label>
+         </children>
+      </VBox>
+   </top>
+   <center>
+      <VBox prefHeight="200.0" prefWidth="100.0" spacing="15.0" BorderPane.alignment="CENTER">
+         <padding>
+            <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+         </padding>
+         <children>
+            <GridPane>
+              <columnConstraints>
+                <ColumnConstraints hgrow="NEVER" maxWidth="150.0" minWidth="10.0" prefWidth="150.0" />
+                <ColumnConstraints hgrow="NEVER" maxWidth="350.0" minWidth="10.0" prefWidth="350.0" />
+              </columnConstraints>
+              <rowConstraints>
+                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="NEVER" />
+                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+              </rowConstraints>
+               <children>
+                  <Label text="Lot ID:" />
+                  <Label text="Auction Lot:" GridPane.rowIndex="1" />
+                  <Label text="Guide Price:" GridPane.rowIndex="2" />
+                  <Label text="Current Highest Bid:" GridPane.rowIndex="3" />
+                  <Label text="Select Bidder:" GridPane.rowIndex="4" />
+                  <Label text="Bid Amount :" GridPane.rowIndex="5" />
+                  <Label fx:id="newBidLotLabel" text="Label" GridPane.columnIndex="1" />
+                  <Label fx:id="newBidAuctionLot" text="Label" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                  <Label fx:id="newPriceLabel" text="Label" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                  <Label fx:id="newHighestBidLabel" text="Label" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                  <ComboBox fx:id="newBidderComboBox" maxWidth="1.7976931348623157E308" prefWidth="350.0" promptText="Select a bidder" GridPane.columnIndex="1" GridPane.hgrow="ALWAYS" GridPane.rowIndex="4" />
+                  <TextField fx:id="newBidAmountTextFied" text="Enter a bid amount" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+               </children>
+            </GridPane>
+            <Label text="The new bid must be higher than the current highest bid ">
+               <font>
+                  <Font size="13.0" />
+               </font>
+            </Label>
+            <HBox alignment="CENTER_LEFT" prefWidth="200.0" spacing="10.0" VBox.vgrow="NEVER">
+               <children>
+                  <Button fx:id="placeBidButton" mnemonicParsing="false" prefWidth="130.0" style="-fx-background-color: #6283A3;" text="Place Bid" textFill="WHITE" />
+                  <Button fx:id="cancleBidButton" mnemonicParsing="false" prefWidth="100.0" style="-fx-background-color: ;" text="Cancle" />
+               </children>
+            </HBox>
+            <Label fx:id="bidMessageLabel" text="feedback message" />
+         </children>
+      </VBox>
+   </center>
+</BorderPane>
