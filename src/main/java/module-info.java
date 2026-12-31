@@ -1,8 +1,8 @@
-module com.example.ca1 {
+module org.example.auctionca2 {
     requires javafx.controls;
     requires javafx.fxml;
     requires javafx.graphics;
 
-    opens com.example.ca1 to javafx.fxml;
-    exports com.example.ca1;
+    opens org.example.auctionca2 to javafx.fxml, javafx.base;
+    exports org.example.auctionca2;
 }
