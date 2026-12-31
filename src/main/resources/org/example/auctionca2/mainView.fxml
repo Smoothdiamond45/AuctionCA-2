@@ -20,7 +20,7 @@
 <?import javafx.scene.text.Font?>
 
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="650.0" prefWidth="990.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="650.0" prefWidth="990.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.auctionca2.HelloController">
    <top>
       <VBox prefHeight="90.0" prefWidth="100.0" spacing="5.0" style="-fx-background-color: #4C6B8A;" BorderPane.alignment="CENTER">
          <padding>
@@ -89,7 +89,7 @@
                               </TableView>
                               <HBox alignment="CENTER_LEFT" spacing="10.0">
                                  <children>
-                                    <Button fx:id="viewLotButton" mnemonicParsing="false" style="-fx-background-color: #6283A3;" text="View Details" textFill="WHITE" />
+                                    <Button fx:id="viewLotButton" mnemonicParsing="false" style="-fx-background-color: #6283A3;" text="View Details" textFill="WHITE" onAction="#viewLot" />
                                     <Button fx:id="editLotButton" mnemonicParsing="false" prefWidth="110.0" style="-fx-background-color: #6283A3;" text="Edit Lot" textFill="#fffbfb" />
                                     <Button fx:id="withdrawLotButton" mnemonicParsing="false" prefWidth="130.0" style="-fx-background-color: #6283A3;" text="Withdraw Lot" textFill="WHITE" />
                                     <Button fx:id="addBidButton" mnemonicParsing="false" prefWidth="110.0" style="-fx-background-color: #6283A3;" text="Add Bid" textFill="WHITE" />
@@ -199,8 +199,8 @@
                               </GridPane>
                               <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" spacing="10.0">
                                  <children>
-                                    <Button fx:id="saveLotButton" mnemonicParsing="false" prefWidth="130.0" style="-fx-background-color: #6283A3;" text="Add Lot" textFill="WHITE" />
-                                    <Button fx:id="clearLotButton" mnemonicParsing="false" prefWidth="100.0" style="-fx-background-color: #6283A3;" text="Clear" textFill="#f7f5f5" />
+                                    <Button fx:id="saveLotButton" mnemonicParsing="false"  onAction="#saveLot" prefWidth="130.0" style="-fx-background-color: #6283A3;" text="Add Lot" textFill="WHITE" />
+                                    <Button fx:id="clearLotButton" mnemonicParsing="false" onAction="#clearAddLot" prefWidth="100.0" style="-fx-background-color: #6283A3;" text="Clear" textFill="#f7f5f5" />
                                  </children>
                               </HBox>
                            </children>

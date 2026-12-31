@@ -16,7 +16,7 @@
 <?import javafx.scene.text.Font?>
 
 
-<BorderPane minHeight="0.0" minWidth="-Infinity" prefHeight="650.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+<BorderPane minHeight="0.0" minWidth="-Infinity" prefHeight="650.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.auctionca2.LotDetailsController">
    <top>
       <VBox prefHeight="85.0" prefWidth="85.0" spacing="5.0" style="-fx-background-color: #4C6B8A;" BorderPane.alignment="CENTER">
          <padding>

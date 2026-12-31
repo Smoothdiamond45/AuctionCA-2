@@ -8,12 +8,23 @@ import javafx.stage.Stage;
 import java.io.IOException;
 
 public class HelloApplication extends Application {
+    //the linked list to store all the auction lots     -- static allows other contollers to use the smae list
+    public static AuctionLinkedList<AuctionLot> auctionLots=new AuctionLinkedList<>();
+    //list stores the budders
+    public static AuctionLinkedList<Bidder>bidders=new AuctionLinkedList<>();
+    //linked list that stores all the bids
+    public static AuctionLinkedList<Bid>bids=new AuctionLinkedList<>();
+
+    public static int nextLotId = 1;
     @Override
     public void start(Stage stage) throws IOException {
-        FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("hello-view.fxml"));
-        Scene scene = new Scene(fxmlLoader.load(), 320, 240);
-        stage.setTitle("Hello!");
+        FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("mainView.fxml"));
+        Scene scene = new Scene(fxmlLoader.load());
+        stage.setTitle("Auction Information System");
         stage.setScene(scene);
         stage.show();
+    }
+    public static void main(String[] args) {
+        launch();
     }
 }
