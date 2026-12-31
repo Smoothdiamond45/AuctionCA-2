@@ -13,12 +13,11 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 import java.io.IOException;
 
-//stores the entered details
+//stores the entered details- the main auction information system window
 public class HelloController {
 
     @FXML
     private TextField lotSearchField;
-
     @FXML
     private TextField auctionTitle;
     @FXML
@@ -52,7 +51,7 @@ public class HelloController {
 
     @FXML
     private void initialize() { //runs automatically
-        auctionType.getItems().addAll(  //populates the dropdown menu
+        auctionType.getItems().addAll(  //populates the dropdown menu-auction types
                 "Antiques",
                 "Furniture",
                 "Art",
@@ -61,13 +60,13 @@ public class HelloController {
                 "Other"
         );
         //Displays the information in the table
-        lotIdColumn.setCellValueFactory(new PropertyValueFactory<>("lotId"));
+        lotIdColumn.setCellValueFactory(new PropertyValueFactory<>("lotId")); // gets the lot id using the getlotid()
         lotTitleColmun.setCellValueFactory(new PropertyValueFactory<>("title"));
         lotTypeColumn.setCellValueFactory(new PropertyValueFactory<>("type"));
         lotYearColumn.setCellValueFactory(new PropertyValueFactory<>("estimatedYear"));
         lotGuidePriceColumn.setCellValueFactory(new PropertyValueFactory<>("guidePrice"));
         lotStatusColumn.setCellValueFactory(new PropertyValueFactory<>("status"));
-        displayLots();
+        displayLots(); //displays all auction lots
     }
 
     @FXML
@@ -95,7 +94,7 @@ public class HelloController {
         String title = auctionTitle.getText();
         double guidePrice = Double.parseDouble(auctionGuidePrice.getText());
         String imageURL = auctionImage.getText();
-        //create the object
+
         //create the object
         AuctionLot newLot = new AuctionLot(
                 HelloApplication.nextLotId,

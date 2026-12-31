@@ -1,12 +1,19 @@
-package org.example.auctionca2;
+// This controller allows you to see the auction lot and see the view its information and bid history
 
+package org.example.auctionca2;
+//imports the javaFX needed for the controller
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
+import javafx.scene.control.TableView;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.cell.PropertyValueFactory;
+import java.time.LocalDateTime; //the date and time of the bid
 
 public class LotDetailsController {
-    private AuctionLot selectedLot;
+    private AuctionLot selectedLot; //stores teh auction lot selected by the user
 
+    //connects teh fx:id's in lotDetails.fxml
     @FXML
     private Label detailsLotId;
     @FXML
@@ -21,17 +28,51 @@ public class LotDetailsController {
     private Label detailsBidStatus;
     @FXML
     private TextArea detailsDescriptionArea;
+    //Bid history table(stores and displays lot)
+    @FXML
+    private TableView<Bid> lotBidHistory;
+    @FXML
+    private TableColumn<Bid,Integer> bidIdColumn;
+    @FXML
+    private TableColumn<Bid,Integer> bidderColumn; // displays id of the bidder who places the bid
+    @FXML
+    private TableColumn<Bid,Double> bidAmountColumn;
+    @FXML
+    private TableColumn<Bid,LocalDateTime> datTimeColumn; //the date and time the bid was placed
+
 
     //Stores and displays the selected auction lot
     public void setLot(AuctionLot lot){
-        selectedLot = lot;
-        detailsLotId.setText(String.valueOf(lot.getLotId()));
+        selectedLot=lot; // stores the lot from HelloController
+        detailsLotId.setText(String.valueOf(lot.getLotId())); //converts the id to a sting
         detailLotTitle.setText(lot.getTitle());
         detailsLotType.setText(lot.getType());
-        detailsLotYear.setText(String.valueOf(lot.getEstimatedYear()));
+        detailsLotYear.setText(String.valueOf(lot.getEstimatedYear())); //converts to sting and displays it
         detailGuidePrice.setText(String.valueOf(lot.getGuidePrice()));
-        detailsBidStatus.setText(lot.getStatus());
+        detailsBidStatus.setText(lot.getStatus()); //displays current status of the lot
         detailsDescriptionArea.setText(lot.getDescription());
-        detailsDescriptionArea.setEditable(false);
+        detailsDescriptionArea.setEditable(false); //the user cannot edit the description of the lot
+        displayBids();
+    }
+    @FXML
+    private void initialize(){
+        //Displays the bid information in the table
+        bidIdColumn.setCellValueFactory(new PropertyValueFactory<>("bidId")); //gets the bid id using getBidId()
+        bidderColumn.setCellValueFactory(new PropertyValueFactory<>("bidderId"));
+        bidAmountColumn.setCellValueFactory(new PropertyValueFactory<>("amount"));
+        datTimeColumn.setCellValueFactory(new PropertyValueFactory<>("dateTime"));
+    }
+    //Displays all bids belonging to the selected auction lot
+    private void displayBids(){
+        lotBidHistory.getItems().clear(); //prevents any duplicate bids
+        AuctionLinkedList<Bid>.auctionNode<Bid>temp=HelloApplication.bids.head; //starts at the first node of the linked list of the bids
+        while(temp!= null){
+            Bid bid =temp.getContents(); //gets the bid in the first node
+            //Checks if the bid belongs to the selected lot
+            if(bid.getLotId()==selectedLot.getLotId()){
+                lotBidHistory.getItems().add(bid); //gets the matching bid to the history bid table
+            }
+            temp=temp.next; //moves to the next node in the linked list
+        }
     }
 }
