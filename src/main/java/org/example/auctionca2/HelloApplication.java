@@ -16,6 +16,7 @@ public class HelloApplication extends Application {
     public static AuctionLinkedList<Bid>bids=new AuctionLinkedList<>();
 
     public static int nextLotId = 1;
+    public static int nextBidderId=1; //unique for each
     @Override
     public void start(Stage stage) throws IOException {
         FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("mainView.fxml"));

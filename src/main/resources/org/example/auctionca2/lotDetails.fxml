@@ -107,7 +107,7 @@
             </TableView>
             <HBox alignment="CENTER_LEFT" prefWidth="200.0" spacing="10.0">
                <children>
-                  <Button fx:id="viewBidderButton" mnemonicParsing="false" prefWidth="130.0" style="-fx-background-color: #6283A3;" text="View Bidder" textFill="WHITE" />
+                  <Button fx:id="viewBidderButton" mnemonicParsing="false" prefWidth="130.0" style="-fx-background-color: #6283A3;" text="View Bidder" textFill="WHITE"  onAction="#viewBidder"/>
                   <Button fx:id="withdrawBidButton" mnemonicParsing="false" prefWidth="130.0" style="-fx-background-color: #6283A3;" text="Withdraw Bid" textFill="WHITE" />
                   <Button fx:id="addBidButton" mnemonicParsing="false" prefWidth="110.0" style="-fx-background-color: #6283A3;" text="Add Bid" textFill="WHITE" />
                   <Button fx:id="sellLotButton" mnemonicParsing="false" prefWidth="100.0" style="-fx-background-color: #6283A3;" text="Sell Lot" textFill="WHITE" />

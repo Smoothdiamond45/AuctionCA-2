@@ -45,7 +45,29 @@ public class HelloController {
     private TableColumn<AuctionLot,Double>lotGuidePriceColumn;
     @FXML
     private TableColumn<AuctionLot,String>lotStatusColumn;
-
+    //Add Bidder form
+    @FXML
+    private TextField nameTextField;
+    @FXML
+    private TextArea addressTextField;
+    @FXML
+    private TextField phoneTextField;
+    @FXML
+    private TextField emailTextField;
+    //Table that displays all bidders
+    @FXML
+    private TableView<Bidder> bidderTable;
+    //Columns that display the bidder's information
+    @FXML
+    private TableColumn<Bidder,Integer> bidderIdColumn;
+    @FXML
+    private TableColumn<Bidder,String> bidderNameColumn;
+    @FXML
+    private TableColumn<Bidder,String> biddderAddressColumn;
+    @FXML
+    private TableColumn<Bidder,String> bidderPhoneColumn;
+    @FXML
+    private TableColumn<Bidder,String> bidderEmailColumn;
 
 
 
@@ -67,6 +89,14 @@ public class HelloController {
         lotGuidePriceColumn.setCellValueFactory(new PropertyValueFactory<>("guidePrice"));
         lotStatusColumn.setCellValueFactory(new PropertyValueFactory<>("status"));
         displayLots(); //displays all auction lots
+        //Connects the bidder table columns to the getters in Bidder.java
+        bidderIdColumn.setCellValueFactory(new PropertyValueFactory<>("bidderId"));
+        bidderNameColumn.setCellValueFactory(new PropertyValueFactory<>("name"));
+        biddderAddressColumn.setCellValueFactory(new PropertyValueFactory<>("address"));
+        bidderPhoneColumn.setCellValueFactory(new PropertyValueFactory<>("phone"));
+        bidderEmailColumn.setCellValueFactory(new PropertyValueFactory<>("email"));
+//Displays all existing bidders when the application loads
+        displayBidders();
     }
 
     @FXML
@@ -137,5 +167,41 @@ public class HelloController {
             stage.setScene(scene);
             stage.show();
         }
+    }
+    //Saves the bidder information entered by the user
+    @FXML
+    private void saveBidder(){
+        //Retrieves the information entered into the form
+        String name = nameTextField.getText();
+        String address = addressTextField.getText();
+        String phone = phoneTextField.getText();
+        String email = emailTextField.getText();
+        //Creates a new Bidder object
+        Bidder newBidder = new Bidder(HelloApplication.nextBidderId,name,address,phone,email
+        );
+        HelloApplication.bidders.addElement(newBidder); //Adds the bidder to the custom linked list
+        HelloApplication.nextBidderId++; //Increases the ID by 1 for the next bidder
+        System.out.println("Bidder Added");
+        System.out.println(newBidder);
+        displayBidders();//Refreshes the bidder table
+        clearAddBidder(); //Clears the Add Bidder form
+    }
+    //Displays all bidders from the custom linked list
+    private void displayBidders(){
+        bidderTable.getItems().clear();//clears duplicates
+        //Starts at the first node in the bidders linked list
+        AuctionLinkedList<Bidder>.auctionNode<Bidder>temp =HelloApplication.bidders.head;
+        while(temp!= null){
+            bidderTable.getItems().add(temp.getContents()); //Retrieves the bidder and adds it to the table
+            temp=temp.next;
+        }
+    }
+    //Clears all fields in the Add Bidder form
+    @FXML
+    private void clearAddBidder(){
+        nameTextField.clear();
+        addressTextField.clear();
+        phoneTextField.clear();
+        emailTextField.clear();
     }
 }

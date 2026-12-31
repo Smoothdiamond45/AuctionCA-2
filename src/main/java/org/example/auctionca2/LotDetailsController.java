@@ -9,6 +9,10 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.cell.PropertyValueFactory;
 import java.time.LocalDateTime; //the date and time of the bid
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Scene;
+import javafx.stage.Stage;
+import java.io.IOException;
 
 public class LotDetailsController {
     private AuctionLot selectedLot; //stores teh auction lot selected by the user
@@ -73,6 +77,36 @@ public class LotDetailsController {
                 lotBidHistory.getItems().add(bid); //gets the matching bid to the history bid table
             }
             temp=temp.next; //moves to the next node in the linked list
+        }
+    }
+    //Opens the details of the bidder who placed the selected bid
+    @FXML
+    private void viewBidder() throws IOException {
+        Bid selectedBid=lotBidHistory.getSelectionModel().getSelectedItem();//Retrieves the bid selected by the user
+        if(selectedBid != null){//Checks that a bid has been selected
+            //Starts at the first node in the bidders linked list
+            AuctionLinkedList<Bidder>.auctionNode<Bidder>temp=HelloApplication.bidders.head;
+            //Loops through all the bidders
+            while(temp != null){
+                Bidder bidder = temp.getContents();//Retrieves the bidder stored inside the node
+                if(bidder.getBidderId() == selectedBid.getBidderId()){  //Checks if this bidder placed the selected bid
+                    //Loads the bidder details FXML file
+                    FXMLLoader loader = new FXMLLoader(
+                            HelloApplication.class.getResource(
+                                    "bidderDetails.fxml"));
+                    Scene scene = new Scene(loader.load());
+                    BidderDetailsController controller =loader.getController();//Retrieves the bidder details controller
+                    controller.setBidder(bidder);//Passes the matching bidder to the controller
+                    //Creates and displays the bidder details window
+                    Stage stage = new Stage();
+                    stage.setTitle("Bidder Details");
+                    stage.setScene(scene);
+                    stage.show();
+                    //Stops the method once the bidder is found
+                    return;
+                }
+                temp = temp.next;//Moves to the next bidder
+            }
         }
     }
 }
