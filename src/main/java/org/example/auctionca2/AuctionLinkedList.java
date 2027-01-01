@@ -8,9 +8,21 @@ import java.util.function.Predicate;
 
 public class AuctionLinkedList<T> implements Iterable<T>{
 
-    auctionNode<T> head = null;
-    private auctionNode<T> tail = null;
+    private AuctionNode<T> head = null;
+    private AuctionNode<T> tail = null;
     private int size;
+
+
+    static class AuctionNode<N> {
+        N data;
+        AuctionNode<N> next;
+
+        AuctionNode() {}
+
+        AuctionNode(N data) {
+            this.data = data;
+        }
+    }
 
     public AuctionLinkedList(){
         head = null;
@@ -26,8 +38,8 @@ public class AuctionLinkedList<T> implements Iterable<T>{
         return size == 0;
     }
 
-    private auctionNode<T> nodeAt(int index) {
-        auctionNode<T> current = head;
+    private AuctionNode<T> nodeAt(int index) {
+        AuctionNode<T> current = head;
         for (int i = 0; i < index; i++) {
             current = current.next;
         }
@@ -47,7 +59,7 @@ public class AuctionLinkedList<T> implements Iterable<T>{
 
     public int indexOf(T data) {
         int i = 0;
-        for (auctionNode<T> current = head; current != null; current = current.next) {
+        for (AuctionNode<T> current = head; current != null; current = current.next) {
             if (Objects.equals(current.data, data)) return i;
             i++;
         }
@@ -59,7 +71,7 @@ public class AuctionLinkedList<T> implements Iterable<T>{
     }
 
     public T find(Predicate<T> test) {
-        for (auctionNode<T> current = head; current != null; current = current.next) {
+        for (AuctionNode<T> current = head; current != null; current = current.next) {
             if (test.test(current.data)) return current.data;
         }
         return null;
@@ -67,14 +79,13 @@ public class AuctionLinkedList<T> implements Iterable<T>{
 
     //Add a new object to the linked list
     public void addElement(T c){
-        auctionNode<T> cn = new auctionNode<>();
-        cn.setContents(c);
+        AuctionNode<T> cn = new AuctionNode<>();
         cn.next = head;
         head = cn;
     }
 
     public void add(T data) {
-        auctionNode<T> newNode = new auctionNode<T>(data);
+        AuctionNode<T> newNode = new AuctionNode<T>(data);
         if (head == null) {
             head = newNode;
             tail = newNode;
@@ -85,7 +96,7 @@ public class AuctionLinkedList<T> implements Iterable<T>{
         size++;
     }
     public void addFirst(T data) {
-        auctionNode<T> newNode = new auctionNode<>(data);
+        AuctionNode<T> newNode = new AuctionNode<>(data);
         newNode.next = head;
         head = newNode;
         if (tail == null) tail = newNode;   // list was empty, so the new node is also the last
@@ -105,8 +116,8 @@ public class AuctionLinkedList<T> implements Iterable<T>{
             return;
         }
 
-        auctionNode<T> before = nodeAt(index - 1);
-        auctionNode<T> newNode = new auctionNode<>(data);
+        AuctionNode<T> before = nodeAt(index - 1);
+        AuctionNode<T> newNode = new AuctionNode<>(data);
         newNode.next = before.next;     // 1. new node points at what used to follow "before"
         before.next = newNode;          // 2. "before" now points at the new node
         size++;
@@ -114,15 +125,15 @@ public class AuctionLinkedList<T> implements Iterable<T>{
 
     public T set(int index, T data) {
         checkIndex(index);
-        auctionNode<T> node = nodeAt(index);
+        AuctionNode<T> node = nodeAt(index);
         T old = node.data;
         node.data = data;
         return old;
     }
 
     public boolean delete(T data) {
-        auctionNode<T> previous = null;
-        auctionNode<T> current = head;
+        AuctionNode<T> previous = null;
+        AuctionNode<T> current = head;
         while (current != null) {
             if (Objects.equals(current.data, data)) {
                 unlink(previous, current);
@@ -136,12 +147,12 @@ public class AuctionLinkedList<T> implements Iterable<T>{
 
     public void deleteAt(int index) {
         checkIndex(index);
-        auctionNode<T> previous = (index == 0) ? null : nodeAt(index - 1);
-        auctionNode<T> current = (previous == null) ? head : previous.next;
+        AuctionNode<T> previous = (index == 0) ? null : nodeAt(index - 1);
+        AuctionNode<T> current = (previous == null) ? head : previous.next;
         unlink(previous, current);
     }
 
-    private void unlink(auctionNode<T> previous, auctionNode<T> current) {
+    private void unlink(AuctionNode<T> previous, AuctionNode<T> current) {
         if (previous == null) head = current.next;   // removing the first node
         else previous.next = current.next;
         if (current == tail) tail = previous;        // removing the last node
@@ -154,22 +165,13 @@ public class AuctionLinkedList<T> implements Iterable<T>{
     }
 
     //Get the last object in the linked list
-    public T getLastElement(){
-        auctionNode<T> temp = head;
-        if(temp == null){
-            return null;
-        }
-        while(temp.next != null){
-            temp = temp.next;
-        }
-        return temp.getContents();
+    public T getLastElement() {
+        return (tail == null) ? null : tail.data;
     }
-
-
     @Override
     public Iterator<T> iterator() {
         return new Iterator<T>() {
-            private auctionNode<T> current = head;
+            private AuctionNode<T> current = head;
 
             @Override
             public boolean hasNext() {
@@ -188,15 +190,9 @@ public class AuctionLinkedList<T> implements Iterable<T>{
 
     //Node class
     class auctionNode<N>{
-        public auctionNode<N> next = null;
+        public AuctionNode<N> next = null;
         public N data;
-        private N contents;
-        public N getContents(){
-            return contents;
-        }
-        public void setContents(N c){
-            contents = c;
-        }
+
     }
 
 }

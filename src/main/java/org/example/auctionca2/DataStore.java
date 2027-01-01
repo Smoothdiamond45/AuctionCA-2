@@ -24,69 +24,67 @@ public class DataStore {
     private final ObservableList<Bid> bidItems = FXCollections.observableArrayList();
 
     private int nextLotId = 1;
+    private int nextBidderId = 1;
 
     private DataStore() {
     }
 
-    // ---------- Bidder ----------
-    public void addBidder(Bidder c) {
-        bidders.add(c);
-        biddersItems.add(c);
+    // ---------- Bid ----------
+    public void addBid(Bid c) {
+        bids.add(c);
+        bidItems.add(c);
     }
 
-    public boolean removeCampsite(Bidder c) {
-        biddersItems.remove(c);
-        return bidders.delete(c);
+    public boolean removeBid(Bid c) {
+        bidItems.remove(c);
+        return bids.delete(c);
+    }
+
+    public AuctionLinkedList<Bid> getBid() { return bids; }
+    public ObservableList<Bid> getBidItems() { return bidItems; }
+
+    // ---------- Auction ----------
+    public void addArea(AuctionLot a) {
+        auctionLots.add(a);
+        auctionLotItems.add(a);
+    }
+
+    public boolean removeArea(AuctionLot a) {
+        auctionLotItems.remove(a);
+        return auctionLots.delete(a);
+    }
+
+    public AuctionLinkedList<AuctionLot> getAreas() { return auctionLots; }
+    public ObservableList<AuctionLot> getAreasItems() { return auctionLotItems; }
+
+    // ---------- Guest ----------
+
+    public Bidder createBidder(String name,String address, String phone, String email) {
+        Bidder g = new Bidder(nextBidderId++, name, address, phone, email);
+        bidders.add(g);
+        biddersItems.add(g);
+        return g;
+    }
+
+    /** Used by the CSV loader: keeps the saved id and moves the counter past it. */
+    public void addBidderWithId(Bidder g) {
+        bidders.add(g);
+        biddersItems.add(g);
+        if (g.getBidderId() >= nextBidderId) nextBidderId = g.getBidderId() + 1;
     }
 
     public AuctionLinkedList<Bidder> getBidders() { return bidders; }
     public ObservableList<Bidder> getBiddersItems() { return biddersItems; }
 
-    // ---------- Area ----------
-    public void addArea(Area a) {
-        areas.add(a);
-        areasItems.add(a);
-    }
-
-    public boolean removeArea(Area a) {
-        areasItems.remove(a);
-        return areas.delete(a);
-    }
-
-    public CustomLinkedList<Area> getAreas() { return areas; }
-    public ObservableList<Area> getAreasItems() { return areasItems; }
-
-    // ---------- Guest ----------
-
-    public Guest createGuest(String name, LocalDate dob, String address, String phone, String email) {
-        Guest g = new Guest(nextGuestId++, name, dob, address, phone, email);
-        guests.add(g);
-        guestItems.add(g);
-        return g;
-    }
-
-    /** Used by the CSV loader: keeps the saved id and moves the counter past it. */
-    public void addGuestWithId(Guest g) {
-        guests.add(g);
-        guestItems.add(g);
-        if (g.getId() >= nextGuestId) nextGuestId = g.getId() + 1;
-    }
-
-    public Guest findGuestById(int id) {
-        return guests.find(g -> g.getId() == id);
-    }
-
-    public CustomLinkedList<Guest> getGuests() { return guests; }
-    public ObservableList<Guest> getGuestItems() { return guestItems; }
-
     // ---------- Reset (called before loading a CSV) ---------- //claude
     public void clearAll() {
-        campsites.clear();
-        areas.clear();
-        guests.clear();
+        auctionLots.clear();
+        auctionLotItems.clear();
+        bidders.clear();
         biddersItems.clear();
-        areasItems.clear();
-        guestItems.clear();
-        nextGuestId = 1;
+        bids.clear();
+        bidItems.clear();
+        nextBidderId = 1;
+
     }
 }

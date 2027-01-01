@@ -13,8 +13,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="500.0" prefWidth="650.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="500.0" prefWidth="650.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.auctionca2.BidderDetailsController">
    <top>
       <VBox maxHeight="85.0" prefHeight="85.0" prefWidth="100.0" spacing="5.0" style="-fx-background-color: #4C6B8A;" BorderPane.alignment="CENTER">
          <padding>
@@ -67,7 +66,7 @@
             </GridPane>
             <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" spacing="10.0" VBox.vgrow="NEVER">
                <children>
-                  <Button fx:id="saveEditBidderButton" mnemonicParsing="false" prefWidth="150.0" style="-fx-background-color: #6283A3;" text="Save Changes" textFill="WHITE" />
+                  <Button fx:id="saveEditBidderButton" mnemonicParsing="false" onAction="#saveBidder" prefWidth="150.0" style="-fx-background-color: #6283A3;" text="Save Changes" textFill="WHITE" />
                   <Button fx:id="clearEditBidderButton" mnemonicParsing="false" prefWidth="100.0" text="Clear" />
                </children>
             </HBox>

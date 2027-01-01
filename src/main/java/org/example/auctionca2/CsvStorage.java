@@ -1,5 +1,7 @@
 package org.example.auctionca2;
 
+import org.example.auctionca2.Bidder;
+
 import java.io.*;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -22,20 +24,8 @@ public class CsvStorage {
         try (BufferedWriter w = new BufferedWriter(
                 new OutputStreamWriter(new FileOutputStream(file), StandardCharsets.UTF_8))) {
 
-            for (Bidder c : store.getBidders()) {
-                StringBuilder fac = new StringBuilder();
-                writeRow(w, "Bidder", c.getName(), c.getAddress(), c.getPhone());
-
-                for (Bid a : c.getBids()) {
-                    writeRow(w, "Bid", c.getName(), a.getIdentifier(), a.getDescription());
-
-                }
-            }
-
-            for (Auction g : store.getAuction()) {
-                writeRow(w, "GUEST", String.valueOf(g.getId()), g.getName(),
-                        g.getDob() == null ? "" : g.getDob().toString(),
-                        g.getAddress(), g.getPhone(), g.getEmail());
+            for (Bidder g : store.getBidders()) {
+                writeRow(w, "Bidders", String.valueOf(g.getBidderId()),g.getAddress(), g.getPhone(), g.getEmail());
             }
         }
     }
@@ -60,41 +50,13 @@ public class CsvStorage {
 
         for (List<String> r : rows) {
             switch (r.get(0)) {
-                case "CAMPSITE" -> {
-                    CustomLinkedList<String> facilities = new CustomLinkedList<>();
-                    for (String f : r.get(5).split(";")) {
-                        if (!f.isBlank()) facilities.add(f);
-                    }
-                    store.addCampsite(new Campsite(r.get(1), r.get(2), r.get(3),
-                            Integer.parseInt(r.get(4)), facilities));
-                }
-                case "AREA" -> {
-                    String campsiteName = r.get(1);
-                    Campsite owner = store.getCampsites().find(c -> c.getName().equals(campsiteName));
-                    if (owner != null) {
-                        owner.addArea(new Area(r.get(2), r.get(3)));
-                    }
-                }
-                case "GUEST" -> {
-                    LocalDate dob = r.get(3).isEmpty() ? null : LocalDate.parse(r.get(3));
-                    store.addGuestWithId(new Guest(Integer.parseInt(r.get(1)), r.get(2), dob,
+                case "Bidder" -> {
+                    store.addBidderWithId(new Bidder(Integer.parseInt(r.get(1)), r.get(2),
                             r.get(4), r.get(5), r.get(6)));
                 }
-                case "PLOT" -> {
-                    String campsiteName = r.get(1);
-                    String areaId = r.get(2);
-                    Campsite owner = store.getCampsites().find(c -> c.getName().equals(campsiteName));
-                    Area area = (owner == null) ? null : owner.getAreas().find(a -> a.getIdentifier().equals(areaId));
-                    if (area != null) {
-                        CustomLinkedList<String> facilities = new CustomLinkedList<>();
-                        for (String f : r.get(10).split(";")) {
-                            if (!f.isBlank()) facilities.add(f);
-                        }
-                        area.addPlot(new Plot(r.get(3), r.get(4), Double.parseDouble(r.get(5)),
-                                Double.parseDouble(r.get(6)), Integer.parseInt(r.get(7)),
-                                Integer.parseInt(r.get(8)), r.get(9), facilities));
-                    }
-                }
+
+
+
                 default -> { /* unknown record type: ignore */ }
             }
         }

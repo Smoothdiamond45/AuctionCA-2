@@ -56,7 +56,7 @@ public class LotDetailsController {
         detailsBidStatus.setText(lot.getStatus()); //displays current status of the lot
         detailsDescriptionArea.setText(lot.getDescription());
         detailsDescriptionArea.setEditable(false); //the user cannot edit the description of the lot
-        displayBids();
+       // displayBids();
     }
     @FXML
     private void initialize(){
@@ -67,9 +67,9 @@ public class LotDetailsController {
         datTimeColumn.setCellValueFactory(new PropertyValueFactory<>("dateTime"));
     }
     //Displays all bids belonging to the selected auction lot
-    private void displayBids(){
+  /*  private void displayBids(){
         lotBidHistory.getItems().clear(); //prevents any duplicate bids
-        AuctionLinkedList<Bid>.auctionNode<Bid>temp=HelloApplication.bids.head; //starts at the first node of the linked list of the bids
+        AuctionLinkedList<Bid>.AuctionNode<Bid> temp=HelloApplication.bids.head; //starts at the first node of the linked list of the bids
         while(temp!= null){
             Bid bid =temp.getContents(); //gets the bid in the first node
             //Checks if the bid belongs to the selected lot
@@ -85,7 +85,7 @@ public class LotDetailsController {
         Bid selectedBid=lotBidHistory.getSelectionModel().getSelectedItem();//Retrieves the bid selected by the user
         if(selectedBid != null){//Checks that a bid has been selected
             //Starts at the first node in the bidders linked list
-            AuctionLinkedList<Bidder>.auctionNode<Bidder>temp=HelloApplication.bidders.head;
+            AuctionLinkedList<Bidder>.AuctionNode<Bidder> temp=HelloApplication.bidders.head;
             //Loops through all the bidders
             while(temp != null){
                 Bidder bidder = temp.getContents();//Retrieves the bidder stored inside the node
@@ -108,5 +108,5 @@ public class LotDetailsController {
                 temp = temp.next;//Moves to the next bidder
             }
         }
-    }
+    }*/
 }
