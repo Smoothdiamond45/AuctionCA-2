@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="5a106a25-83e3-4c26-a438-68cf57c3d0e3" name="Changes" comment="testing the commit">
+      <change afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/.gitignore" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/.idea/.gitignore" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/.idea/encodings.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/.idea/misc.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/.idea/vcs.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/.mvn/wrapper/maven-wrapper.jar" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/.mvn/wrapper/maven-wrapper.properties" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/encodings.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/mvnw" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/mvnw.cmd" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/pom.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/src/main/java/module-info.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/src/main/java/org/example/auctionca2/AuctionLot.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/src/main/java/org/example/auctionca2/Bid.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/src/main/java/org/example/auctionca2/Bidder.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/src/main/java/org/example/auctionca2/HelloApplication.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/src/main/java/org/example/auctionca2/HelloController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/src/main/java/org/example/auctionca2/Launcher.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/src/main/java/org/example/auctionca2/Main.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/src/main/resources/org/example/auctionca2/addBid.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/src/main/resources/org/example/auctionca2/bidderDetails.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/src/main/resources/org/example/auctionca2/editBidder.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/src/main/resources/org/example/auctionca2/editLot.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/src/main/resources/org/example/auctionca2/lotDetails.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/src/main/resources/org/example/auctionca2/mainView.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.mvn/wrapper/maven-wrapper.jar" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.mvn/wrapper/maven-wrapper.properties" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mvnw" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mvnw.cmd" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/module-info.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/auctionca2/AuctionLinkedList.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/auctionca2/AuctionLot.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/auctionca2/Bid.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/auctionca2/Bidder.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/auctionca2/BidderDetailsController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/auctionca2/CsvStorage.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/auctionca2/DataStore.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/auctionca2/HelloApplication.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/auctionca2/HelloController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/auctionca2/Launcher.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/auctionca2/LotDetailsController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/auctionca2/auctionNode.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/org/example/auctionca2/addBid.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/org/example/auctionca2/bidderDetails.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/org/example/auctionca2/editBidder.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/org/example/auctionca2/editLot.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/org/example/auctionca2/lotDetails.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/org/example/auctionca2/mainView.fxml" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Class" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.0000045491706056" />
+      <entry key="MS500" value="1.1146847710412344" />
+      <entry key="S2" value="2.176629186098496" />
+      <entry key="S5" value="3.0355877347623896" />
+      <entry key="S10" value="3.466015291348186" />
+      <entry key="S30" value="4.001762751995733" />
+      <entry key="S60" value="4.873688827460059" />
+      <entry key="M2" value="6.654543037140469" />
+      <entry key="M5" value="10.322389336564617" />
+      <entry key="M10" value="15.686754468968822" />
+      <entry key="M15" value="21.048228190925943" />
+      <entry key="M30" value="32.666539702551475" />
+      <entry key="H1" value="43.352126354542456" />
+      <entry key="H2" value="50.74200796332312" />
+      <entry key="H4" value="55.10839889447823" />
+      <entry key="D1" value="59.14548066977688" />
+      <entry key="W1" value="59.876925970605434" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="2.5394132354149773E-160" />
+      <entry key="S2" value="1.2623603487102298E-40" />
+      <entry key="S5" value="1.0976739000510078E-16" />
+      <entry key="S10" value="1.0477058194027766E-8" />
+      <entry key="S30" value="0.0022515161057926176" />
+      <entry key="S60" value="0.05802766857607654" />
+      <entry key="M2" value="0.36805870299401494" />
+      <entry key="M5" value="1.516148041483906" />
+      <entry key="M10" value="4.137255588195816" />
+      <entry key="M15" value="7.01312728185461" />
+      <entry key="M30" value="13.31111212993555" />
+      <entry key="H1" value="19.078296322553054" />
+      <entry key="H2" value="23.04741380041368" />
+      <entry key="H4" value="25.385810414631482" />
+      <entry key="D1" value="27.543722346305156" />
+      <entry key="W1" value="27.934293715751963" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="0.9395269935770391" />
+      <entry key="MS500" value="1.100551123214146" />
+      <entry key="S2" value="2.1674807830123224" />
+      <entry key="S5" value="3.0297069330418047" />
+      <entry key="S10" value="3.462459210030228" />
+      <entry key="S30" value="3.999814210138352" />
+      <entry key="S60" value="4.919059298622016" />
+      <entry key="M2" value="6.9948852641065535" />
+      <entry key="M5" value="11.802964951299908" />
+      <entry key="M10" value="19.79048897726022" />
+      <entry key="M15" value="28.029476212272527" />
+      <entry key="M30" value="45.95149717611983" />
+      <entry key="H1" value="62.412592862312195" />
+      <entry key="H2" value="73.77884468172515" />
+      <entry key="H4" value="80.48842630977443" />
+      <entry key="D1" value="86.68816263609116" />
+      <entry key="W1" value="87.81106907439208" />
+    </decayedShown>
+  </component>
+  <component name="ProjectColorInfo"><![CDATA[{
+  "associatedIndex": 3,
+  "fromUser": false
+}]]></component>
+  <component name="ProjectId" id="3OHYakVpRRiBHTVQM2JBUBsOT94" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Application.Launcher.executor": "Run",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "git-widget-placeholder": "master",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "/home/smooth/Downloads/AuctionCA",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.jshint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.jshint": "",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "settings.editor.selected.configurable": "configurable.group.editor"
+  }
+}]]></component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-30f59d01ecdd-c43a25bc677f-intellij.indexing.shared.core-IU-263.9005.84" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="5a106a25-83e3-4c26-a438-68cf57c3d0e3" name="Changes" comment="" />
+      <created>1798802025964</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1798802025964</updated>
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="testing the commit" />
+    <option name="LAST_COMMIT_MESSAGE" value="testing the commit" />
+  </component>
+</project>

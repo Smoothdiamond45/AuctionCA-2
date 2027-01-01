@@ -49,6 +49,7 @@ public class Bidder {
         this.email = email;
     }
 
+
     @Override
     public String toString() {
         return bidderId+ " " +name;

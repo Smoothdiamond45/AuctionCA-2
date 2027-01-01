@@ -8,7 +8,7 @@ import javafx.stage.Stage;
 import java.io.IOException;
 
 public class HelloApplication extends Application {
-    //the linked list to store all the auction lots     -- static allows other contollers to use the smae list
+    //the linked list to store all the auction lots     -- static allows other controller's to use the same list
     public static AuctionLinkedList<AuctionLot> auctionLots=new AuctionLinkedList<>();
     //list stores the budders
     public static AuctionLinkedList<Bidder>bidders=new AuctionLinkedList<>();

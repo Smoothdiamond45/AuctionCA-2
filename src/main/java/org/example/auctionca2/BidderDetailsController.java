@@ -24,7 +24,7 @@ public class BidderDetailsController {
     private TableView<Bid> bidderHistoryTable;
     //Columns for the bidder's bid history
     @FXML
-    private TableColumn<Bid, Integer> bidderHistroryID;
+    private TableColumn<Bid, Integer> bidderHistoryID;
     @FXML
     private TableColumn<Bid, Integer> bidderHistoryLot;
     @FXML
@@ -35,13 +35,16 @@ public class BidderDetailsController {
     //Runs automatically when bidderDetails.fxml is loaded
     @FXML
     private void initialize() {
-        bidderHistroryID.setCellValueFactory(new PropertyValueFactory<>("bidId"));
+        bidderHistoryID.setCellValueFactory(new PropertyValueFactory<>("bidId"));
         bidderHistoryLot.setCellValueFactory(new PropertyValueFactory<>("lotId"));
         bidderHistoryAmount.setCellValueFactory(new PropertyValueFactory<>("amount"));
         bidderHistoryDate.setCellValueFactory(new PropertyValueFactory<>("dateTime"));
     }
+    public void editBidder(){
+
+    }
     //display the selected bidder
-    public void setBidder(Bidder bidder) {//stores+displays teh selected bidder
+    public void setBidder(Bidder bidder) {//stores+displays the selected bidder
         selectedBidder=bidder;
         bidderIdLabel.setText(String.valueOf(bidder.getBidderId()));//the bidders personal info
         bidderNameLabel.setText(bidder.getName());
@@ -50,8 +53,8 @@ public class BidderDetailsController {
         bidderEmailLabel.setText(bidder.getEmail());
         displayBids();
     }
-    private void displayBids(){//displays the bidderrs bid history
-        bidderHistoryTable.getItems().clear(); //clears the duplicartes
+    private void displayBids(){//displays the bidders bid history
+        bidderHistoryTable.getItems().clear(); //clears the duplicates
     AuctionLinkedList<Bid>.auctionNode<Bid>temp=HelloApplication.bids.head; //starts at the first node in the linked list
         while(temp!=null){
             Bid bid =temp.getContents(); //bid in the first node
